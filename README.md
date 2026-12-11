@@ -81,7 +81,7 @@ done
 cd $WORKING_DIR
 mkdir readlists
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    echo -e "\nProcessing FASTQ: $FASTQ_NAME (R2 only)"
+    echo -e "\nProcessing FASTQ: $FASTQ_NAME"
     SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
     echo "Will name output using sample name: $SAMPLE"
     zcat fastqs/${FASTQ_NAME}R1_001.fastq.gz | awk 'NR % 4 == 1 {read_name = substr($1, 2)} NR % 4 == 2 {print read_name, $0}' | grep -P 'GTCATTGTCA' | cut -f 1 -d ' ' | sort | uniq > readlists/${SAMPLE}_R1_ltr_integration_seq_read_ids.txt
