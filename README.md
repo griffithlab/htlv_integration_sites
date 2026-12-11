@@ -1,6 +1,6 @@
 ### Example of an HTLV-1 integration site analysis
 
-Short hand sample names: "40", "40w", "43", "6", "Gs-Index1"
+Short hand sample names: "P-17", "P-19"
 
 #### High level questions
 
@@ -8,29 +8,28 @@ Get integration site identities and counts for each data set
 
 #### Samples in each batch
 
-- Apr 2025 Batch: "40", "40w", "43", "6", "Gs-Index1"
+- Dec 2026 Batch: "P-17", "P-19"
 
 #### Set ENVs
 
 If needed update the following in `envs.txt` so they can be sourced when needed
 
 ```bash
-export WORKING_DIR=/storage1/fs1/mgriffit/Active/griffithlab/adhoc/ratner_p01/jurkat_htlv_Apr2025
 
-export FASTQ_NAMES=("Ratner_40_SIC_935_196_GTCCTGCCGA_AATACTAATA_S13_" "Ratner_40w_SIC_936_196_CCGGGACACA_AATACTAATA_S14_" "Ratner_43_SIC_937_196_GGCTGGGATA_AATACTAATA_S15_" "Ratner_6_SIC_934_196_CGTATCTCAA_AATACTAATA_S12_" "Ratner_Gs-Index1_196_AATACTAATA_S11_")
+export WORKING_DIR=/storage1/fs1/mgriffit/Active/ratner_p01/integration_site_analysis/htlv_Dec2026/
+
+export FASTQ_NAMES=("LIB181064_25F73VLT4_S194_L001_" "LIB181065_25F73VLT4_S195_L001_")
 
 export PAIRS=("R1" "R2")
 
 export SEQS=("TTAGTACACA" "ACACATGATT" "AATCATGTGT" "TGTGTACTAA" "TGACAATGAC" "CAGTAACAGT" "ACTGTTACTG" "GTCATTGTCA")
 
+
 ```
 
 #### Download the data
+Downloaded via Globus. Relevant GTAC RUN IDs: SR013213
 
-```bash
-sh $WORKING_DIR/git/htlv_integration_sites/scripts/download_raw_data.sh
-
-```
  
 #### Get the file base names:
 
@@ -54,7 +53,7 @@ for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
   echo -e "\n${FASTQ_NAME}"
   for PAIR in "${PAIRS[@]}"; do
     for SEQ in "${SEQS[@]}"; do
-      ANSWER=$(zcat fastqs/${FASTQ_NAME}${PAIR}_001.fastq.gz | awk 'NR % 4 == 2' | grep $SEQ | wc -l)
+      ANSWER=$(zcat fastqs/${FASTQ_NAME}${PAIR}_001.fastq.gz | head -n 10000000 | awk 'NR % 4 == 2' | grep $SEQ | wc -l)
       echo "$FASTQ_NAME $PAIR $SEQ $ANSWER"
     done
   done
