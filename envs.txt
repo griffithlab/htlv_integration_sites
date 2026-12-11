@@ -1,4 +1,5 @@
-export WORKING_DIR=/storage1/fs1/mgriffit/Active/griffithlab/adhoc/ratner_p01/jurkat_htlv_Apr2025
+export WORKING_DIR=/storage1/fs1/mgriffit/Active/ratner_p01/integration_site_analysis/htlv_Dec2026/
+
 
 export FASTQ_NAMES=("Ratner_40_SIC_935_196_GTCCTGCCGA_AATACTAATA_S13_" "Ratner_40w_SIC_936_196_CCGGGACACA_AATACTAATA_S14_" "Ratner_43_SIC_937_196_GGCTGGGATA_AATACTAATA_S15_" "Ratner_6_SIC_934_196_CGTATCTCAA_AATACTAATA_S12_" "Ratner_Gs-Index1_196_AATACTAATA_S11_")
 
