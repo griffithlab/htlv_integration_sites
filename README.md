@@ -99,7 +99,7 @@ HTLV-1 reference obtained from: `https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/00
 GRCh38 and HTLV-1 references catted together and BWA index and alignment done with BWA version 0.7.17-r1198-dirty (bryanfisk/bwa:latest)
 
 ```bash
-isub -i 'bryanfisk/bwa:latest' -m 32 -n 8
+isub -i 'bryanfisk/bwa:latest' -m 32 -n 8 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 cd $WORKING_DIR
 mkdir bams
@@ -121,7 +121,7 @@ exit
 Alignments converted to bam, sorted, and indexed with samtools version 1.11
 
 ```bash
-isub -i 'bryanfisk/bwa:latest' -m 32 -n 2
+isub -i 'bryanfisk/bwa:latest' -m 32 -n 2 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 cd $WORKING_DIR
 
@@ -144,7 +144,7 @@ mkdir $WORKING_DIR/metrics_files
 cd $WORKING_DIR/tools
 wget https://github.com/broadinstitute/picard/releases/download/2.22.8/picard.jar
 
-isub -i 'bryanfisk/bwa:latest' -m 32 -n 2
+isub -i 'bryanfisk/bwa:latest' -m 32 -n 2 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 cd $WORKING_DIR
 
@@ -162,7 +162,7 @@ exit
 Run samtools flagstats on dup marked BAMs
 
 ```bash
-isub -m 32
+isub -m 32 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 cd $WORKING_DIR
 
@@ -182,7 +182,7 @@ Produce a version of the duplicate marked BAM that is limited to only those alig
 
 ```bash
 
-isub -m 32
+isub -m 32 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 
 cd $WORKING_DIR
@@ -214,7 +214,7 @@ done
 #### identify reads involving a primary or supplementary alignment to the virus sequence (`NC_001436.1`)
 
 ```bash
-isub -m 32
+isub -m 32 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 
 cd $WORKING_DIR
@@ -246,7 +246,7 @@ exit
 #### Use the viral alignment read list to produce filtered BAM files with only those reads that have such alignments
 
 ```bash
-isub -m 32
+isub -m 32 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 
 cd $WORKING_DIR
@@ -279,7 +279,7 @@ Do this two ways: (1) with the marked-duplicate BAM, (2) with the BAM created fr
 ##### (1) with the marked-duplicate BAM
 
 ```bash
-isub -m 32
+isub -m 32 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 
 cd $WORKING_DIR
@@ -314,7 +314,7 @@ exit
 ##### (2) with the BAM created from marked-duplicate BAM that also limits to viral hit reads produced above
 
 ```bash
-isub -m 32
+isub -m 32 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 
 cd $WORKING_DIR
@@ -349,7 +349,7 @@ exit
 
 Using just the mark duplicate results
 ```bash
-isub -m 32
+isub -m 32 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 
 cd $WORKING_DIR
@@ -369,7 +369,7 @@ exit
 
 Using reads with hits to viral genome
 ```bash
-isub -m 32
+isub -m 32 -q general-interactive
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 
 cd $WORKING_DIR
@@ -385,15 +385,5 @@ cat tmp/header.tsv tmp/*markedsorted_with_hits_to_viral_filtered_merged.bed.tsv 
 
 exit
 ```
-
-
-
-
-
-
-
-
-
-
 
 
