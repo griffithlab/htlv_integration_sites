@@ -98,24 +98,41 @@ HTLV-1 reference obtained from: `https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/00
 
 GRCh38 and HTLV-1 references catted together and BWA index and alignment done with BWA version 0.7.17-r1198-dirty (bryanfisk/bwa:latest)
 
+A. First create an alignment script for each sample so they can be submitted non-interactively
 ```bash
-isub -i 'bryanfisk/bwa:latest' -m 32 -n 8 -q general-interactive
+
 source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 cd $WORKING_DIR
-mkdir bams
-mkdir logs
+mkdir -p "$WORKING_DIR/scripts/align" "$WORKING_DIR/logs/align" "$WORKING_DIR/bams"
 
 echo "${FASTQ_NAMES[@]}"
 
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    echo -e "\nProcessing FASTQ: $FASTQ_NAME (R1 and R2)"
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
-    echo "Will name output using sample name: $SAMPLE"
-    /usr/local/bwa/bwa mem -K 20000000 -t 8 -Y $WORKING_DIR/references/GRCh38+HTLV-1.fa $WORKING_DIR/fastqs/${FASTQ_NAME}R1_001.fastq.gz $WORKING_DIR/fastqs/${FASTQ_NAME}R2_001.fastq.gz 2>$WORKING_DIR/logs/${SAMPLE}.alignment.stderr | samtools view -o $WORKING_DIR/bams/${SAMPLE}.bam -Shb /dev/stdin 2>$WORKING_DIR/logs/${SAMPLE}.samtools.stderr
+    SAMPLE=${FASTQ_NAME%%_*}      # same as awk -F_ '{print $1}'
+    SCRIPT="$WORKING_DIR/scripts/align/${SAMPLE}.align.sh"
+
+    cat > "$SCRIPT" <<EOF
+#!/bin/bash
+set -euo pipefail
+
+/usr/local/bwa/bwa mem -K 40000000 -t 16 -Y $WORKING_DIR/references/GRCh38+HTLV-1.fa $WORKING_DIR/fastqs/${FASTQ_NAME}R1_001.fastq.gz $WORKING_DIR/fastqs/${FASTQ_NAME}R2_001.fastq.gz 2> $WORKING_DIR/logs/align/${SAMPLE}.alignment.stderr | samtools view -o $WORKING_DIR/bams/${SAMPLE}.bam -Shb /dev/stdin 2> $WORKING_DIR/logs/align/${SAMPLE}.samtools.stderr
+EOF
+    chmod +x "$SCRIPT"
+done
+```
+
+B. Now submit each alignment job non-interactively
+```bash
+for SCRIPT in "$WORKING_DIR"/scripts/align/*.align.sh; do
+    SAMPLE=$(basename "$SCRIPT" .align.sh)
+    echo "Submitting $SAMPLE"
+
+    LSF_DOCKER_PRESERVE_ENVIRONMENT=true bsub -J "${SAMPLE}_align" -oo "$WORKING_DIR/logs/align/${SAMPLE}.lsf.out" -eo "$WORKING_DIR/logs/align/${SAMPLE}.lsf.err" \
+        -M 64000000 -G compute-mgriffit -n 16 -R 'select[mem>64000] rusage[mem=64000]' -q general -a 'docker(bryanfisk/bwa:latest)' /bin/bash "$SCRIPT"
 done
 
-exit
 ```
+
 
 #### Sort and index BAMs
 Alignments converted to bam, sorted, and indexed with samtools version 1.11
