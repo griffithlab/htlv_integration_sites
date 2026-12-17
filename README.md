@@ -143,7 +143,7 @@ source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 cd $WORKING_DIR
 
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $2}')
+    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
     echo "Will name output using sample name: $SAMPLE"
     samtools sort -o $WORKING_DIR/bams/${SAMPLE}.sorted.bam -O BAM $WORKING_DIR/bams/${SAMPLE}.bam
     samtools index $WORKING_DIR/bams/${SAMPLE}.sorted.bam
@@ -166,7 +166,7 @@ source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 cd $WORKING_DIR
 
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $2}')
+    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
     echo "Will name output using sample name: $SAMPLE"
     java -Xmx16g -jar $WORKING_DIR/tools/picard.jar MarkDuplicates I=$WORKING_DIR/bams/${SAMPLE}.sorted.bam O=$WORKING_DIR/bams/${SAMPLE}.markedsorted.bam M=$WORKING_DIR/metrics_files/${SAMPLE}.markdup.metrics
     samtools index $WORKING_DIR/bams/${SAMPLE}.markedsorted.bam
@@ -184,7 +184,7 @@ source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 cd $WORKING_DIR
 
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $2}')
+    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
     echo "Will name output using sample name: $SAMPLE"
     samtools flagstat $WORKING_DIR/bams/${SAMPLE}.markedsorted.bam > $WORKING_DIR/metrics_files/${SAMPLE}.flagstat.metrics
 done
@@ -207,7 +207,7 @@ mkdir tmp
 rm -f tmp/*
 
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $2}')
+    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
 
     echo -e "\nProducing integration site read list filtered BAM for $SAMPLE"
     echo "samtools view -H bams/${SAMPLE}.markedsorted.bam > tmp/${SAMPLE}.markedsorted.bam.header"
@@ -237,7 +237,7 @@ source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 cd $WORKING_DIR
 
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $2}')
+    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
 
     echo -e "\nProcessing sample: $SAMPLE"
     echo "Obtaining reads with supplemetary alignments to the virus"
@@ -269,7 +269,7 @@ source $WORKING_DIR/git/htlv_integration_sites/envs.txt
 cd $WORKING_DIR
 
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $2}')
+    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
     echo -e "\nProducing viral read list filtered BAM for $SAMPLE"
     echo "samtools view -H bams/${SAMPLE}.markedsorted_ltr_integration_seq_reads.bam > tmp/${SAMPLE}.markedsorted_ltr_integration_seq_reads.bam.header"
     samtools view -H bams/${SAMPLE}.markedsorted_ltr_integration_seq_reads.bam > tmp/${SAMPLE}.markedsorted_ltr_integration_seq_reads.bam.header
@@ -305,7 +305,7 @@ mkdir counts
 
 rm -f tmp/*
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $2}')
+    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
     echo -e "\nProducing integration site counts $SAMPLE"
     echo "samtools view -H bams/${SAMPLE}.markedsorted_ltr_integration_seq_reads.bam > tmp/${SAMPLE}.markedsorted_ltr_integration_seq_reads.bam.header"
     samtools view -H bams/${SAMPLE}.markedsorted_ltr_integration_seq_reads.bam > tmp/${SAMPLE}.markedsorted_ltr_integration_seq_reads.bam.header
@@ -339,7 +339,7 @@ cd $WORKING_DIR
 rm -f tmp/*
 
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $2}')
+    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
     echo -e "\nProducing integration site counts $SAMPLE"
     echo "samtools view -H bams/${SAMPLE}.markedsorted_with_hits_to_viral.bam > tmp/${SAMPLE}.markedsorted_with_hits_to_viral.bam.header"
     samtools view -H bams/${SAMPLE}.markedsorted_with_hits_to_viral.bam > tmp/${SAMPLE}.markedsorted_with_hits_to_viral.bam.header
@@ -374,7 +374,7 @@ cd $WORKING_DIR
 rm -f tmp/*
 
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $2}')
+    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
     awk -v sample="$SAMPLE" '{print $0 "\t" sample}' counts/${SAMPLE}.markedsorted_filtered_merged.bed.tsv > tmp/${SAMPLE}.markedsorted_filtered_merged.bed.tsv
 done
 echo -e "chromosome\tstart_pos\tend_pos\tcount\tsample" > tmp/header.tsv
@@ -394,7 +394,7 @@ cd $WORKING_DIR
 rm -f tmp/*
 
 for FASTQ_NAME in "${FASTQ_NAMES[@]}"; do
-    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $2}')
+    SAMPLE=$(echo $FASTQ_NAME | awk -F_ '{print $1}')
     awk -v sample="$SAMPLE" '{print $0 "\t" sample}' counts/${SAMPLE}.markedsorted_with_hits_to_viral_filtered_merged.bed.tsv > tmp/${SAMPLE}.markedsorted_with_hits_to_viral_filtered_merged.bed.tsv
 done
 echo -e "chromosome\tstart_pos\tend_pos\tcount\tsample" > tmp/header.tsv
